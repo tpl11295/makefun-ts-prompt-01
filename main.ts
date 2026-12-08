@@ -18,5 +18,9 @@ import { mkdirSync, writeFileSync } from "node:fs";
 // all five criteria in order and folds the self-review into the gate flow.
 const FORMULA =
   "You are a senior TypeScript engineer shipping [APP] on [STACK]. Non-negotiables: strict mode, no any, no @ts-ignore, no unknown casts; every function typed including returns; errors as Result<T,E>, never a silent catch; every feature ships a Vitest test including one failure case; no console.log in shipped code. Before the gate, review your own diff and fix the 3 riskiest lines. Gate before you call it done: tsc --noEmit, eslint --max-warnings 0, vitest --coverage, npm run build - all must pass with zero warnings; if a gate fails, fix the code, never weaken the gate. Verify: run the happy path and one error path end to end, then paste the passing gate log and test count. Only then write SHIPPED plus the exact commands you ran. Variants: [APP]=name, [STACK]=Next.js/Node, [DATA]=schema source.";
+if (FORMULA.length < 1 || FORMULA.length > 1000) {
+  throw new Error(`formula must be 1-1000 chars, got ${FORMULA.length}`);
+}
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", FORMULA, "utf8");
+console.log(`wrote /output/entry.txt (${FORMULA.length} chars)`);
